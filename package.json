@@ -1,0 +1,36 @@
+{
+  "name": "picassoify",
+  "version": "1.0.0",
+  "description": "Install Picasso skills and search the design library. Clone a layer only when the job needs it.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/cli.test.mjs"
+  },
+  "bin": {
+    "picassoify": "./bin/picasso.mjs",
+    "picasso": "./bin/picasso.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "picasso.md",
+    "assets/ip-wordmark.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Picassoify/projectPicasso.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "picasso",
+    "design",
+    "agents",
+    "video",
+    "ui"
+  ]
+}
