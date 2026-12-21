@@ -23,19 +23,24 @@ Public design search: https://picasso-design.nic-58f.workers.dev
 ## Install
 
 ```bash
-npx picassoify setup
+git clone https://github.com/Picassoify/projectPicasso.git
+node projectPicasso/bin/picasso.mjs setup
 ```
 
-That copies these skills into `.cursor/skills` and checks the design CDN. Clone a layer only when the table says so:
+That copies these skills into `.cursor/skills` and checks the design CDN. `npx picassoify setup` is the same command once the npm package is published. Clone a layer only when the table says so:
 
 ```bash
-npx picassoify clone taste
-npx picassoify clone design
-npx picassoify clone curation
-npx picassoify clone video
+node projectPicasso/bin/picasso.mjs clone taste
+node projectPicasso/bin/picasso.mjs clone design
+node projectPicasso/bin/picasso.mjs clone curation
+node projectPicasso/bin/picasso.mjs clone video
 ```
 
-`design` is a large local library. Skip it when `npx picassoify search` already returns a `url` you can open.
+`design` is a large local library. Skip it when search already returns a `url` you can open:
+
+```bash
+node projectPicasso/bin/picasso.mjs search "food hero" --kind inspiration --limit 6
+```
 
 ## Before any job
 
@@ -53,8 +58,8 @@ Use this when the user wants a site, app, landing page, or dashboard to look con
 3. Search before drawing.
 
 ```bash
-npx picassoify search "saas hero" --kind inspiration --limit 6
-npx picassoify search "toggle" --kind ui --limit 6
+node projectPicasso/bin/picasso.mjs search "saas hero" --kind inspiration --limit 6
+node projectPicasso/bin/picasso.mjs search "toggle" --kind ui --limit 6
 ```
 
 4. Open 2 or 3 results from the returned `url` fields. Take the structure and the interaction. Rebuild with this product's copy, type, and color. Do not paste another brand's skin or a snippet's demo chrome.
@@ -67,14 +72,14 @@ npx picassoify search "toggle" --kind ui --limit 6
 Use this when the user wants a short film, launch ad, explainer, or social cut. You direct the edit. picassoVideo renders and checks it.
 
 1. Read `skills/picasso-video/SKILL.md` and `skills/picasso-video/production.md`.
-2. Clone the tools: `npx picassoify clone video`. Clone design when you need local type, UI studies, or sound effects.
+2. Clone the tools: `node projectPicasso/bin/picasso.mjs clone video`. Clone design when you need local type, UI studies, or sound effects.
 3. From `picassoVideo`, run `node src/cli.mjs doctor` and `node src/cli.mjs help`.
 4. Learn the company from the repo, site, or brief. Write one claim for the film. A 30 second film is one idea, not a tour of every feature.
 5. Do not reuse the Picasso launch film's subject, horse, palette, wordmark, or timing. That film is a quality reference for how cuts and sound land, not a template to reskin.
 6. Search for mechanisms, then open the files:
 
 ```bash
-npx picassoify search "click" --kind sfx --limit 6
+node projectPicasso/bin/picasso.mjs search "click" --kind sfx --limit 6
 node picassoVideo/src/cli.mjs library "elastic carousel" --kind ui --limit 3
 ```
 
@@ -84,7 +89,7 @@ node picassoVideo/src/cli.mjs library "elastic carousel" --kind ui --limit 3
 ## Make favicons, Open Graph cards, or marks
 
 1. Read `skills/picasso-curation/SKILL.md`.
-2. `npx picassoify clone curation` and clone design so the card can load a real font.
+2. `node projectPicasso/bin/picasso.mjs clone curation` and clone design so the card can load a real font.
 3. From `picassoCuration`: `py -3 -m pip install -r scripts/requirements.txt`, then `py -3 -m playwright install chromium`, then `py -3 src/cli.py doctor`.
 4. Generate the source art in the session. The CLI composites and exports. It does not invent the brand.
 5. Write to `scratch/`. Open the PNG. Check the favicon at 16 px and 32 px, and keep OG content 60 px inside a 1200 x 630 card.
@@ -92,8 +97,8 @@ node picassoVideo/src/cli.mjs library "elastic carousel" --kind ui --limit 3
 ## Look up a reference and stop
 
 ```bash
-npx picassoify search "food hero" --kind inspiration --limit 6
-npx picassoify doctor
+node projectPicasso/bin/picasso.mjs search "food hero" --kind inspiration --limit 6
+node projectPicasso/bin/picasso.mjs doctor
 ```
 
-Open a few URLs. Do not dump the catalog into the prompt. Files over 25 MiB stay in a local `picassoDesign` clone: `npx picassoify clone design`, then `node picassoDesign/scripts/design.mjs search`.
+Open a few URLs. Do not dump the catalog into the prompt. Files over 25 MiB stay in a local `picassoDesign` clone: `node projectPicasso/bin/picasso.mjs clone design`, then `node picassoDesign/scripts/design.mjs search`.

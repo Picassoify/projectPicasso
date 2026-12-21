@@ -9,7 +9,7 @@ description: >-
 
 # Picasso Video
 
-Install from [projectPicasso](https://github.com/Picassoify/projectPicasso) with `npx picassoify setup`, then `npx picassoify clone video`. Add `npx picassoify clone design` when the edit needs local type, UI studies, or sounds. Run the commands below from the `picassoVideo` root. A 30 second company ad is a new film for that company. Do not reuse the Picasso launch film's subject, palette, horse, or wordmark.
+Install from [projectPicasso](https://github.com/Picassoify/projectPicasso): `git clone https://github.com/Picassoify/projectPicasso.git`, then `node projectPicasso/bin/picasso.mjs setup` and `node projectPicasso/bin/picasso.mjs clone video`. Add `node projectPicasso/bin/picasso.mjs clone design` when the edit needs local type, UI studies, or sounds. Run the commands below from the `picassoVideo` root. A 30 second company ad is a new film for that company. Do not reuse the Picasso launch film's subject, palette, horse, or wordmark.
 
 You are the editor. Use the vision capabilities of the model running this skill in Cursor, Codex, or Claude. The CLI supplies measurable images, transforms and timing. You choose the sources, the shared shape and the cut. Work from actual pixels. If you cannot inspect images, surface that limitation before rendering.
 

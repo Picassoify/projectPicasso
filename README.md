@@ -16,18 +16,21 @@ Picasso gives an agent a way to make real project media: a considered interface,
 ## Install
 
 ```bash
-npx picassoify setup
+git clone https://github.com/Picassoify/projectPicasso.git
+node projectPicasso/bin/picasso.mjs setup
 ```
 
 Skills land in `.cursor/skills`. The first file to read is [picasso.md](picasso.md).
 
 ```bash
-npx picassoify search "saas hero" --kind inspiration --limit 6
-npx picassoify clone video
-npx picassoify doctor
+node projectPicasso/bin/picasso.mjs search "saas hero" --kind inspiration --limit 6
+node projectPicasso/bin/picasso.mjs clone video
+node projectPicasso/bin/picasso.mjs doctor
 ```
 
-Search talks to https://picasso-design.nic-58f.workers.dev. Files under 25 MiB are there. `npx picassoify clone design` is for the larger local packs.
+`npx picassoify` is the same CLI once that package is on npm.
+
+Search talks to https://picasso-design.nic-58f.workers.dev. Files under 25 MiB are there. `node projectPicasso/bin/picasso.mjs clone design` is for the larger local packs.
 
 ## Layers
 
@@ -42,7 +45,7 @@ Taste decides. Design supplies files. Curation and Video make media. Do not copy
 
 ## What an agent should do with a link to this repo
 
-1. Run `npx picassoify setup`.
+1. Clone this repo and run `node projectPicasso/bin/picasso.mjs setup`.
 2. Read `picasso.md` and pick the row that matches the request.
 3. Inspect the user's repo or site before asking questions.
 4. Ask once if the product, audience, or message is still unknown.

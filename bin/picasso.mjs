@@ -150,7 +150,10 @@ function help() {
   clone <design|taste|curation|video|all>
   layers                        print which repo does what
 
-Start with: npx picassoify setup
+Start with:
+  git clone https://github.com/Picassoify/projectPicasso.git
+  node bin/picasso.mjs setup
+npx picassoify setup is the same step once the package is on npm.
 Then read picasso.md and clone only the layer the job needs.`);
 }
 

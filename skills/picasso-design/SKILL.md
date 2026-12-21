@@ -9,7 +9,7 @@ description: >-
 
 # Picasso Design
 
-Install from [projectPicasso](https://github.com/Picassoify/projectPicasso) with `npx picassoify setup`. If `picassoDesign` is not on disk, search the public CDN with `npx picassoify search "saas hero" --kind inspiration --limit 6` and open the returned `url`. Clone the repo with `npx picassoify clone design` when you need a file the CDN does not serve. Commands below run from the `picassoDesign` root.
+Install from [projectPicasso](https://github.com/Picassoify/projectPicasso): `git clone https://github.com/Picassoify/projectPicasso.git`, then `node projectPicasso/bin/picasso.mjs setup`. If `picassoDesign` is not on disk, search the public CDN with `node projectPicasso/bin/picasso.mjs search "saas hero" --kind inspiration --limit 6` and open the returned `url`. Clone this repo with `node projectPicasso/bin/picasso.mjs clone design` when you need a file the CDN does not serve. Commands below run from the `picassoDesign` root.
 
 Use this skill to find resources. Use picassoTaste to decide how a page should look and how to build it.
 

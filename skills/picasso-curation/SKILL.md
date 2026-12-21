@@ -5,7 +5,7 @@ description: Create production favicons, Open Graph cards, IP marks, transparent
 
 # picassoCuration
 
-Install from [projectPicasso](https://github.com/Picassoify/projectPicasso) with `npx picassoify setup`, then `npx picassoify clone curation`. Run the commands below from the `picassoCuration` root. Design fonts and specs come from a local `picassoDesign` checkout or `PICASSO_DESIGN`.
+Install from [projectPicasso](https://github.com/Picassoify/projectPicasso): `git clone https://github.com/Picassoify/projectPicasso.git`, then `node projectPicasso/bin/picasso.mjs setup` and `node projectPicasso/bin/picasso.mjs clone curation`. Run the commands below from the `picassoCuration` root. Design fonts and specs come from a local `picassoDesign` checkout or `PICASSO_DESIGN`.
 
 Curation makes the asset. You generate source art with the session image tool. Design supplies fonts, textures and specs. Taste decides the look. Write outputs to `scratch/`. Do not write into picassoDesign.
 

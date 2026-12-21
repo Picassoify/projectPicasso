@@ -13,7 +13,7 @@ description: >-
 
 # Picasso Taste
 
-Install from [projectPicasso](https://github.com/Picassoify/projectPicasso) with `npx picassoify setup`. Commands that call `src/cli.mjs` or `scripts/design.mjs` run from a clone of [picassoTaste](https://github.com/Picassoify/picassoTaste) and [picassoDesign](https://github.com/Picassoify/picassoDesign). Until those folders exist, search with `npx picassoify search "saas hero" --kind inspiration --limit 6`.
+Install from [projectPicasso](https://github.com/Picassoify/projectPicasso): `git clone https://github.com/Picassoify/projectPicasso.git`, then `node projectPicasso/bin/picasso.mjs setup`. Commands that call `src/cli.mjs` or `scripts/design.mjs` run from a clone of [picassoTaste](https://github.com/Picassoify/picassoTaste) and [picassoDesign](https://github.com/Picassoify/picassoDesign). Until those folders exist, search with `node projectPicasso/bin/picasso.mjs search "saas hero" --kind inspiration --limit 6`.
 
 Build interfaces that feel made by someone with trained eyes, not assembled from a template.
 
