@@ -50,3 +50,9 @@ Taste decides. Design supplies files. Curation and Video make media. Do not copy
 3. Inspect the user's repo or site before asking questions.
 4. Ask once if the product, audience, or message is still unknown.
 5. Do the job in that layer. Do not install the other layers "just in case."
+
+
+
+<p align="right">
+  <img src="https://github.com/Picassoify/.github/blob/main/ip.png?raw=true" alt="Picassoify Mark" width="36" />
+</p>
