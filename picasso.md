@@ -62,7 +62,7 @@ node projectPicasso/bin/picasso.mjs search "saas hero" --kind inspiration --limi
 node projectPicasso/bin/picasso.mjs search "toggle" --kind ui --limit 6
 ```
 
-4. Open 2 or 3 results from the returned `url` fields. Take the structure and the interaction. Rebuild with this product's copy, type, and color. Do not paste another brand's skin or a snippet's demo chrome. The projectPicasso landing page is a quality reference for header, footer, hover, and palette checks. Give the next product its own subject and layout.
+4. Open 2 or 3 results from the returned `url` or `open` fields. Read `look`, then open the file. Take the structure and the interaction. Rebuild with this product's copy, type, and color. Do not paste another brand's skin or a snippet's demo chrome. If search returns 0, say so. Do not invent a reference. The projectPicasso landing page is a quality reference for header, footer, hover, and palette checks. Give the next product its own subject and layout.
 5. Load a font from Design (`--kind font`, or `fonts/` in a local clone). Do not fall back to Arial.
 6. Change the screens the brief names. Leave unrelated routes alone.
 7. Check the result in a browser: the main path, the empty state, a narrow viewport, the header with the menu open, hover leave and scroll, and that the page ends at the footer.
