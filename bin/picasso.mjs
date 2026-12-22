@@ -76,6 +76,10 @@ function which(command) {
   return result.status === 0;
 }
 
+function layerHome() {
+  return path.resolve(process.cwd()) === root ? path.dirname(root) : process.cwd();
+}
+
 async function doctor() {
   const issues = [];
   const notes = [];
@@ -110,7 +114,7 @@ async function doctor() {
   if (!which("ffmpeg")) notes.push("ffmpeg is missing. Video export needs it.");
   const found = {};
   for (const [key, layer] of Object.entries(LAYERS)) {
-    const local = path.resolve(process.cwd(), layer.folder);
+    const local = path.resolve(layerHome(), layer.folder);
     found[key] = fs.existsSync(local);
   }
   return { ok: issues.length === 0, cdn: CDN, health, layers: found, notes, issues };
@@ -135,7 +139,7 @@ function clone(names) {
   for (const key of keys) {
     const layer = LAYERS[key];
     if (!layer) fail(`unknown layer ${key}`);
-    const dest = path.resolve(process.cwd(), layer.folder);
+    const dest = path.resolve(layerHome(), layer.folder);
     if (fs.existsSync(dest)) {
       print({ ok: true, layer: key, path: dest, skipped: "already present" });
       continue;
