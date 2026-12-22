@@ -26,7 +26,7 @@ const LAYERS = {
   video: {
     folder: "picassoVideo",
     repo: "https://github.com/Picassoify/picassoVideo.git",
-    note: "Match cuts, cutouts, launch films. Needs Python, FFmpeg, and Node.",
+    note: "Match cuts, cutouts, launch films. Needs Python, FFmpeg, Node, and GitHub access.",
   },
 };
 
@@ -84,6 +84,12 @@ async function doctor() {
   for (const name of ["picasso", "picasso-design", "picasso-taste", "picasso-curation", "picasso-video"]) {
     const file = path.join(root, "skills", name, "SKILL.md");
     if (!fs.existsSync(file)) issues.push(`missing skills/${name}/SKILL.md`);
+  }
+  const tasteSkill = path.join(root, "skills", "picasso-taste", "SKILL.md");
+  const tasteProduction = path.join(root, "skills", "picasso-taste", "references", "interface-production.md");
+  if (!fs.existsSync(tasteProduction)) issues.push("missing skills/picasso-taste/references/interface-production.md");
+  if (fs.existsSync(tasteSkill) && !fs.readFileSync(tasteSkill, "utf8").includes("interface-production.md")) {
+    issues.push("picasso-taste skill does not point at interface-production.md");
   }
   const skill = path.join(root, "picasso.md");
   const installed = path.join(root, "skills", "picasso", "SKILL.md");

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/ip-wordmark.svg" alt="Picasso" width="320">
+  <img src="assets/ip-wordmark.svg" alt="projectPicasso" width="320">
 </p>
 
 # projectPicasso

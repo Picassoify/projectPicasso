@@ -29,6 +29,9 @@ test("install copies the router skill unchanged", () => {
   for (const name of ["picasso-design", "picasso-taste", "picasso-curation", "picasso-video"]) {
     assert.equal(fs.existsSync(path.join(dest, name, "SKILL.md")), true, name);
   }
+  const taste = fs.readFileSync(path.join(dest, "picasso-taste", "SKILL.md"), "utf8");
+  assert.match(taste, /interface-production\.md/);
+  assert.equal(fs.existsSync(path.join(dest, "picasso-taste", "references", "interface-production.md")), true);
 });
 
 test("package prose has no em or en dashes", () => {
