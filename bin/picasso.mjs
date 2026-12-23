@@ -91,9 +91,14 @@ async function doctor() {
   }
   const tasteSkill = path.join(root, "skills", "picasso-taste", "SKILL.md");
   const tasteProduction = path.join(root, "skills", "picasso-taste", "references", "interface-production.md");
+  const tasteUnslop = path.join(root, "skills", "picasso-taste", "references", "unslop.md");
   if (!fs.existsSync(tasteProduction)) issues.push("missing skills/picasso-taste/references/interface-production.md");
+  if (!fs.existsSync(tasteUnslop)) issues.push("missing skills/picasso-taste/references/unslop.md");
   if (fs.existsSync(tasteSkill) && !fs.readFileSync(tasteSkill, "utf8").includes("interface-production.md")) {
     issues.push("picasso-taste skill does not point at interface-production.md");
+  }
+  if (fs.existsSync(tasteSkill) && !fs.readFileSync(tasteSkill, "utf8").includes("unslop.md")) {
+    issues.push("picasso-taste skill does not point at unslop.md");
   }
   const skill = path.join(root, "picasso.md");
   const installed = path.join(root, "skills", "picasso", "SKILL.md");
@@ -120,8 +125,31 @@ async function doctor() {
   return { ok: issues.length === 0, cdn: CDN, health, layers: found, notes, issues };
 }
 
-async function search(query, kind, limit) {
+function localDesignRoot() {
+  const homes = [process.cwd(), layerHome(), path.dirname(root)];
+  for (const home of homes) {
+    const candidate = path.resolve(home, "picassoDesign");
+    if (fs.existsSync(path.join(candidate, "scripts", "design.mjs")) && fs.existsSync(path.join(candidate, "catalog", "assets.json"))) {
+      return candidate;
+    }
+  }
+  if (process.env.PICASSO_DESIGN) {
+    const env = path.resolve(process.env.PICASSO_DESIGN);
+    if (fs.existsSync(path.join(env, "scripts", "design.mjs"))) return env;
+  }
+  return null;
+}
+
+async function searchPayload(query, kind, limit) {
   if (!query) fail('usage: picassoify search "food hero" --kind inspiration --limit 6');
+  const local = localDesignRoot();
+  if (local) {
+    const args = [path.join(local, "scripts", "design.mjs"), "search", query, "--limit", String(limit)];
+    if (kind) args.push("--kind", kind);
+    const result = spawnSync(process.execPath, args, { encoding: "utf8" });
+    if (result.status !== 0) fail((result.stderr || result.stdout || "local Design search failed").trim());
+    return JSON.parse(result.stdout);
+  }
   const url = new URL("/search", CDN);
   url.searchParams.set("q", query);
   url.searchParams.set("limit", String(limit));
@@ -129,7 +157,11 @@ async function search(query, kind, limit) {
   const response = await fetch(url);
   const payload = await response.json();
   if (!response.ok) fail(payload.error || `search failed (${response.status})`);
-  print(payload);
+  return payload;
+}
+
+async function search(query, kind, limit) {
+  print(await searchPayload(query, kind, limit));
 }
 
 function clone(names) {
@@ -156,7 +188,7 @@ function help() {
   setup                         copy skills into .cursor/skills and run doctor
   install [--into dir]          copy skills only
   doctor                        check Node, skills, and the design CDN
-  search "query" [--kind name]  search the public design CDN
+  search "query" [--kind name]  search Design, local library first
   clone <design|taste|curation|video|all>
   layers                        print which repo does what
 

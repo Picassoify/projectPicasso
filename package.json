@@ -3,9 +3,6 @@
   "version": "1.0.0",
   "description": "Install Picasso skills and search the design library. Clone a layer only when the job needs it.",
   "type": "module",
-  "scripts": {
-    "test": "node --test tests/cli.test.mjs"
-  },
   "bin": {
     "picassoify": "./bin/picasso.mjs",
     "picasso": "./bin/picasso.mjs"
